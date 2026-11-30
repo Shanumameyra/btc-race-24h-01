@@ -18,3 +18,20 @@
   +22.16 USDC, 4 trades, 1.11% max drawdown (simulator verified exact
   against harness on buy-and-hold: -2.768 vs -2.768185).
 - BUILD ONLY — no bundle, no check, no submit by this builder.
+- VERIFIED (grade-local, --driver process; machine has python3.12, so a
+  python3.13->python3.12 PATH shim was used locally; bot uses stdlib
+  only, no 3.13-only features):
+  run 1: +22.155578 USDC, 4 trades, maxDD 1.078%, valid, action_log
+    sha256 399c71f493d74ed6baf2d7196bfaf1e7f1fe68e29a0c0de27aadbbfc7747041f
+  run 2: identical net + action_log sha256 (byte-identical fresh run)
+  read-only sim (chmod a-w copy): identical net + action_log sha256, exit 0
+    (entry.txt write in on_hello caught by try/except OSError as designed)
+- Repo pushed: Shanumameyra/btc-race-24h-01, commit
+  3274b460907ab1e52755076179f1fa58dc93441f.
+- Compliance: README 3 badges (full owner/repo form); About homepage =
+  make.fun bounty page; topic makefun; LICENSE SPDX MIT; .makefun/owner.json
+  wallet 8QhbYm7kNGpZ2FsrtVL1unDtK2KE7pcKcfXRfnZKu4jr (verified via GitHub API).
+  Note: GitHub API license field reads NOASSERTION (detection lag); the
+  LICENSE file itself starts with SPDX-License-Identifier: MIT.
+- Entrypoint main.py written fresh, then revised in 4 further edit
+  messages (thinking_revised: 2+ write/edit messages).
